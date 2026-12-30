@@ -3,8 +3,9 @@ import "@/styles/globals.css";
 import Navbar from "@/components/Navbar";
 
 export const metadata: Metadata = {
-  title: "Cesya Apridita | Software Engineer & Photographer",
-  description: "Junior Full-Stack Developer specializing in Next.js, Golang, Laravel, and modern web technologies. Portfolio showcasing healthcare management systems, data warehouse solutions, and creative photography.",
+  title: "Cesya Apridita | Full-Stack Developer & Google Student Ambassador",
+  description:
+    "Junior Full-Stack Developer, Google Student Ambassador, and Photographer specializing in Next.js, Golang, Laravel, and MySQL. Portfolio featuring healthcare systems, data warehouse platforms, and photography.",
 };
 
 export default function RootLayout({
@@ -13,8 +14,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className="antialiased">
+    <html lang="en" className="dark">
+      <body className="antialiased bg-[#07070d] text-zinc-100 selection:bg-violet-500/30 selection:text-white">
         <Navbar />
         {children}
       </body>

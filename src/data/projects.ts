@@ -16,101 +16,112 @@ export interface Project {
 export const projects: Project[] = [
   // Software Projects
   {
+    id: "healthcare-workforce",
+    category: "software",
+    title: "Ciptalife Hospital Management",
+    shortDescription:
+      "Hospital management system with clinical modules, WebSocket real-time updates, SATUSEHAT, and BPJS integration.",
+    fullDescription:
+      "Full-stack hospital management system developed at PT. Ciptadra Softindo. Covers clinical modules including Radiology, Ophthalmology (Eye Clinic), and ENT, backed by Golang RESTful APIs, WebSocket real-time features, JWT auth, and integration with SATUSEHAT and BPJS.",
+    technologies: ["Next.js", "Golang", "MySQL", "WebSocket", "SATUSEHAT", "BPJS", "JWT"],
+    image: "/images/projects/ciptalife.png",
+    period: "June 2025 - Present",
+    highlights: [
+      "Integrated with SATUSEHAT and BPJS healthcare APIs",
+      "Real-time updates powered by WebSocket",
+      "Clinical UI modules for Radiology, Ophthalmology, and ENT",
+      "20+ Golang RESTful API endpoints with JWT authentication",
+    ],
+  },
+  {
     id: "datawarehouse",
     category: "software",
-    title: "DataWarehouse Depok",
-    shortDescription: "Data warehousing solution with forecasting capabilities",
-    fullDescription: "Data warehouse implementation for Depok city data with integrated forecasting models. Aggregates multiple data sources, performs ETL operations, and provides predictive analytics for urban planning and decision-making.",
+    title: "DataWarehouse Depok Forecast",
+    shortDescription:
+      "Data warehousing and forecasting platform supporting city-scale analytics and decision-making.",
+    fullDescription:
+      "Analyzed, developed, and validated a data warehouse solution for Depok city datasets with integrated forecasting capabilities. Aggregates multi-source data through structured ETL workflows to power business reporting and data-driven urban planning.",
     technologies: ["MySQL", "Data Warehousing", "Laravel"],
     image: "/images/projects/dw.jpeg",
     period: "2025",
     highlights: [
-      "ETL pipeline implementation",
-      "Multi-source data integration",
-      "Forecasting model integration",
-      "Interactive analytics dashboard"
-    ]
-  },
-  {
-    id: "healthcare-workforce",
-    category: "software",
-    title: "Ciptalife",
-    shortDescription: "Comprehensive healthcare staff management system with scheduling and reporting",
-    fullDescription: "Full-stack healthcare workforce management application built during my internship at PT. Ciptadra Softindo. Implements complex staff scheduling algorithms, real-time availability tracking, and comprehensive reporting features for healthcare facilities.",
-    technologies: ["Next.js", "Golang", "MySQL", "RESTful API", "JWT"],
-    image: "/images/projects/ciptalife.png",
-    period: "June 2025 - October 2025",
-    highlights: [
-      "Built 20+ RESTful API endpoints for staff management",
-      "Implemented JWT-based authentication system",
-      "Developed real-time scheduling dashboard",
-      "Created comprehensive reporting module"
-    ]
-  },
-  {
-    id: "posyandu-system",
-    category: "software",
-    title: "Posyandu Information System",
-    shortDescription: "Community health service management platform",
-    fullDescription: "Information system for managing Posyandu (integrated healthcare post) services in Indonesia. Tracks maternal and child health records, immunization schedules, and nutritional monitoring for community health programs.",
-    technologies: ["Laravel", "MySQL", "Bootstrap"],
-    image: "/images/projects/posy.jpeg",
-    period: "2025",
-    highlights: [
-      "Patient health record management",
-      "Immunization tracking system",
-      "Nutritional monitoring dashboard",
-      "Community health reporting"
-    ]
+      "Structured ETL pipeline design and data validation",
+      "Multi-source dataset integration and schema modeling",
+      "Integrated forecasting models for trend analysis",
+      "Interactive analytics dashboard for stakeholder reporting",
+    ],
   },
   {
     id: "asset-management",
     category: "software",
     title: "Asset Management System",
-    shortDescription: "Enterprise asset tracking and management solution",
-    fullDescription: "Comprehensive asset management system for tracking organizational resources. Features include asset registration, location tracking, depreciation calculations, and maintenance scheduling across multiple departments.",
+    shortDescription:
+      "Enterprise resource tracking platform with lifecycle, depreciation, and maintenance workflows.",
+    fullDescription:
+      "Built collaboratively at PT. Ciptadra Softindo to streamline organizational asset tracking across multiple departments. Covers asset registration, location history, automated depreciation calculations, and preventive maintenance scheduling.",
     technologies: ["Next.js", "Golang", "Laravel", "MySQL"],
     image: "/images/projects/assetmaagament.png",
     period: "2025",
     highlights: [
-      "Multi-department asset tracking",
-      "Automated depreciation calculations",
-      "QR code-based asset identification",
-      "Maintenance scheduling system"
-    ]
+      "Multi-department asset inventory and location tracking",
+      "Automated depreciation calculation engine",
+      "QR code-based asset identification workflow",
+      "Scheduled maintenance tracking and alerts",
+    ],
+  },
+  {
+    id: "posyandu-system",
+    category: "software",
+    title: "Posyandu Information System",
+    shortDescription:
+      "Community health management platform for maternal, child, and immunization tracking.",
+    fullDescription:
+      "Digital platform designed to modernize Posyandu (integrated community health post) operations in Indonesia. Enables healthcare workers to manage maternal and child health records, immunization schedules, and nutritional monitoring efficiently.",
+    technologies: ["Laravel", "MySQL", "Bootstrap"],
+    image: "/images/projects/posy.jpeg",
+    period: "2025 - 2026",
+    highlights: [
+      "Maternal and child health record management",
+      "Immunization schedule and reminder tracking",
+      "Nutritional growth monitoring dashboard",
+      "Streamlined community health reporting",
+    ],
   },
   {
     id: "cms",
     category: "software",
-    title: "Content Management System (CMS)",
-    shortDescription: "Enterprise content management solution",
-    fullDescription: "Comprehensive CMS for managing digital content across multiple platforms. Features include content versioning, role-based access control, and multi-language support.",
+    title: "Enterprise Content Management System",
+    shortDescription:
+      "Flexible multi-platform CMS with versioning, role-based access, and SEO tools.",
+    fullDescription:
+      "Full-stack content management platform engineered for publishing and governing digital content across multiple channels. Features revision history, granular role-based access control, multi-language support, and built-in SEO utilities.",
     technologies: ["Next.js", "Golang", "MySQL"],
     image: "/images/projects/hainick.png",
     period: "2025",
     highlights: [
-      "Content versioning and history",
-      "Role-based access control",
-      "Multi-language support",
-      "SEO optimization tools"
-    ]
+      "Content versioning and audit history",
+      "Granular role-based access control (RBAC)",
+      "Multi-language content publishing workflow",
+      "Built-in SEO metadata optimization tools",
+    ],
   },
   {
     id: "langkahmu",
     category: "software",
     title: "LangkahMu",
-    shortDescription: "Social media platform for sharing moments and connecting people",
-    fullDescription: "Social media application similar to Twitter and Instagram, built for connecting people and sharing life moments. Features include posts, stories, real-time feeds, likes, comments, and direct messaging.",
+    shortDescription:
+      "Real-time social media web application for sharing moments, stories, and direct messages.",
+    fullDescription:
+      "Full-stack social networking application built for sharing everyday moments and connecting with friends. Supports real-time feeds, 24-hour stories, interactive likes and comments, user profiles, and instant direct messaging over WebSockets.",
     technologies: ["Next.js", "Golang", "MySQL", "RESTful API", "WebSocket"],
     image: "/images/projects/langkahmuw.png",
     period: "2025",
     highlights: [
-      "Real-time feed and notifications",
-      "Story feature with 24-hour expiry",
-      "Direct messaging system",
-      "Like, comment, and share functionality",
-      "User profiles and following system"
-    ]
+      "Real-time feed updates and instant notifications",
+      "24-hour ephemeral story sharing",
+      "WebSocket-powered direct messaging",
+      "Interactive engagement with likes, comments, and follows",
+    ],
   },
 
   // Photography Projects
@@ -118,75 +129,83 @@ export const projects: Project[] = [
     id: "portrait-series-1",
     category: "photography",
     title: "Urban Portraits",
-    shortDescription: "Portrait photography capturing authentic moments",
-    fullDescription: "A collection of portrait photography focusing on natural expressions and authentic moments. Shot in various urban settings with emphasis on lighting and composition.",
-    image: "/images/WhatsApp Image 2025-08-19 at 18.24.59_c2c4ad8e.jpg",
-    period: "2025"
+    shortDescription: "Candid portrait photography capturing authentic urban expressions.",
+    fullDescription:
+      "A portrait photography series focused on natural expressions and unscripted moments across urban settings, balancing ambient lighting with intentional composition.",
+    image: "/images/photography/WhatsApp Image 2025-08-19 at 18.24.59_c2c4ad8e.jpg",
+    period: "2025",
   },
   {
     id: "portrait-series-2",
     category: "photography",
     title: "Natural Light Portraits",
-    shortDescription: "Portrait series utilizing natural lighting",
-    fullDescription: "Portrait photography series exploring natural light techniques. Captures the interplay of light and shadow to create depth and emotion in portraiture.",
-    image: "/images/WhatsApp Image 2025-08-19 at 18.25.04_589ae38d.jpg",
-    period: "2025"
+    shortDescription: "Exploring depth and emotion through soft natural lighting.",
+    fullDescription:
+      "Portrait series studying the interplay of natural light and shadow to bring out subtle emotion, texture, and visual depth.",
+    image: "/images/photography/WhatsApp Image 2025-08-19 at 18.25.04_589ae38d.jpg",
+    period: "2025",
   },
   {
     id: "portrait-series-3",
     category: "photography",
     title: "Street Portraits",
-    shortDescription: "Candid street portrait photography",
-    fullDescription: "Street portrait collection capturing genuine moments and expressions in urban environments. Focus on storytelling through environmental portraits.",
-    image: "/images/WhatsApp Image 2025-08-19 at 18.25.04_6b4d43fc.jpg",
-    period: "2025"
+    shortDescription: "Documentary-style street portraits rooted in everyday storytelling.",
+    fullDescription:
+      "Street portrait collection capturing genuine human moments in motion, emphasizing narrative through candid framing and environmental context.",
+    image: "/images/photography/WhatsApp Image 2025-08-19 at 18.25.04_6b4d43fc.jpg",
+    period: "2025",
   },
   {
     id: "portrait-series-4",
     category: "photography",
     title: "Minimalist Portraits",
-    shortDescription: "Clean, minimalist portrait compositions",
-    fullDescription: "Portrait series emphasizing minimalist composition and clean backgrounds. Focuses attention on subject expression and form.",
-    image: "/images/WhatsApp Image 2025-08-19 at 18.25.04_a9eef057.jpg",
-    period: "2025"
+    shortDescription: "Clean, minimalist framing that puts focus on form and expression.",
+    fullDescription:
+      "Minimalist portrait compositions stripping away visual noise to highlight subject posture, tone, and quiet expression.",
+    image: "/images/photography/WhatsApp Image 2025-08-19 at 18.25.04_a9eef057.jpg",
+    period: "2025",
   },
   {
     id: "portrait-series-5",
     category: "photography",
     title: "Environmental Portraits",
-    shortDescription: "Portraits in their natural environment",
-    fullDescription: "Portrait photography capturing subjects within their natural environments, telling stories through context and setting.",
-    image: "/images/WhatsApp Image 2025-08-19 at 18.25.05_ba6891d3.jpg",
-    period: "2025"
+    shortDescription: "Subjects photographed within their natural surroundings.",
+    fullDescription:
+      "Environmental portraiture connecting people with the spaces they inhabit, blending location storytelling with personal character.",
+    image: "/images/photography/WhatsApp Image 2025-08-19 at 18.25.05_ba6891d3.jpg",
+    period: "2025",
   },
   {
     id: "portrait-series-6",
     category: "photography",
     title: "Lifestyle Portraits",
-    shortDescription: "Lifestyle and documentary-style portraits",
-    fullDescription: "Lifestyle portrait series documenting everyday moments and authentic expressions. Combines documentary and portrait techniques.",
-    image: "/images/WhatsApp Image 2025-08-19 at 18.25.05_cf5763b9.jpg",
-    period: "2025"
+    shortDescription: "Warm, documentary-inspired everyday lifestyle photography.",
+    fullDescription:
+      "Lifestyle portrait series documenting relaxed, authentic everyday scenes with a blend of editorial and documentary techniques.",
+    image: "/images/photography/WhatsApp Image 2025-08-19 at 18.25.05_cf5763b9.jpg",
+    period: "2025",
   },
   {
     id: "landscape-series-1",
     category: "photography",
     title: "Natural Landscapes",
-    shortDescription: "Landscape photography exploring natural beauty",
-    fullDescription: "Landscape photography series capturing the beauty of natural environments. Focus on composition, light, and the grandeur of nature.",
-    image: "/images/DSC_0049.jpg",
-    period: "2025"
+    shortDescription: "Atmospheric landscapes celebrating light, scale, and nature.",
+    fullDescription:
+      "Landscape photography series capturing the quiet grandeur of natural environments, emphasizing golden-hour light, layered depth, and composition.",
+    image: "/images/photography/DSC_0049_blurred.jpg",
+    period: "2025",
   },
   {
     id: "landscape-series-2",
     category: "photography",
     title: "Scenic Vistas",
-    shortDescription: "Wide-angle landscape compositions",
-    fullDescription: "Wide-angle landscape photography showcasing scenic vistas and expansive natural views. Emphasis on depth and scale.",
-    image: "/images/IMG_6638.jpg",
-    period: "2025"
-  }
+    shortDescription: "Wide-angle compositions showcasing expansive outdoor horizons.",
+    fullDescription:
+      "Wide-angle scenic photography highlighting sweeping horizons, natural textures, and a strong sense of atmosphere and scale.",
+    image: "/images/photography/IMG_6638.jpg",
+    period: "2025",
+  },
 ];
 
-export const softwareProjects = projects.filter(p => p.category === 'software');
-export const photographyProjects = projects.filter(p => p.category === 'photography');
+export const softwareProjects = projects.filter((p) => p.category === 'software');
+export const photographyProjects = projects.filter((p) => p.category === 'photography');

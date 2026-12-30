@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Project } from '@/data/projects';
 import Image from 'next/image';
 
@@ -11,6 +12,12 @@ interface ProjectModalProps {
 }
 
 export default function ProjectModal({ isOpen, onClose, project }: ProjectModalProps) {
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
   useEffect(() => {
     const handleEscape = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
@@ -27,74 +34,85 @@ export default function ProjectModal({ isOpen, onClose, project }: ProjectModalP
     };
   }, [isOpen, onClose]);
 
-  if (!isOpen || !project) return null;
+  if (!mounted || !isOpen || !project) return null;
 
-  return (
+  return createPortal(
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 animate-fadeIn"
+      className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 animate-fadeIn"
       onClick={onClose}
     >
-      {/* Backdrop with Blur */}
-      <div className="absolute inset-0 bg-black/80 backdrop-blur-lg"></div>
+      {/* Backdrop */}
+      <div className="absolute inset-0 bg-black/80 backdrop-blur-md" />
 
-      {/* Modal Content */}
+      {/* Modal Container */}
       <div
-        className="relative w-full max-w-4xl max-h-[90vh] overflow-auto bg-black/90 backdrop-blur-xl border border-white/10 rounded-2xl shadow-[0_0_80px_rgba(168,85,247,0.4)] animate-slideUp"
+        className="relative w-full max-w-2xl max-h-[82vh] overflow-y-auto bg-[#0d0d16] border border-white/12 rounded-2xl shadow-[0_0_60px_rgba(139,92,246,0.25)] animate-slideUp"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Close Button */}
         <button
           onClick={onClose}
-          className="absolute top-6 right-6 w-10 h-10 flex items-center justify-center rounded-full bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/20 text-white/70 hover:text-white transition-all duration-300 z-10 group"
+          className="absolute top-4 right-4 w-9 h-9 flex items-center justify-center rounded-full bg-black/70 hover:bg-white/15 border border-white/15 text-zinc-300 hover:text-white transition-all duration-200 z-10 group"
           aria-label="Close modal"
         >
-          <svg className="w-5 h-5 transition-transform group-hover:rotate-90 duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg
+            className="w-4 h-4 transition-transform group-hover:rotate-90 duration-200"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
 
-        <div className="p-8 md:p-10">
-          {/* Image for photography projects */}
-          {project.category === 'photography' && project.image && (
-            <div className="mb-8 rounded-xl overflow-hidden border border-white/10 bg-black">
-              <Image
-                src={project.image}
-                alt={project.title}
-                width={1200}
-                height={800}
-                className="w-full h-auto object-cover"
-              />  
+        <div className="p-5 sm:p-6 space-y-5">
+          {/* Image Preview */}
+          {project.image && (
+            <div className="rounded-xl overflow-hidden border border-white/10 bg-black/60 flex items-center justify-center">
+              {project.category === 'photography' ? (
+                <Image
+                  src={project.image}
+                  alt={project.title}
+                  width={1000}
+                  height={750}
+                  className="w-full max-h-[45vh] object-contain"
+                />
+              ) : (
+                <div className="relative w-full h-48 sm:h-56">
+                  <Image
+                    src={project.image}
+                    alt={project.title}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 672px"
+                    className="object-cover"
+                  />
+                </div>
+              )}
             </div>
           )}
 
-          {/* Image for software projects */}
-          {project.category === 'software' && project.image && (
-            <div className="mb-8 rounded-xl overflow-hidden border border-white/10 bg-black relative w-full h-64">
-              <Image
-                src={project.image}
-                alt={project.title}
-                fill
-                className="object-cover"
-              />
+          {/* Header */}
+          <div>
+            <div className="flex flex-wrap items-center gap-2 mb-1.5">
+              <span className="px-2.5 py-0.5 text-[11px] font-medium rounded-full bg-violet-500/15 text-violet-300 border border-violet-500/25 capitalize">
+                {project.category}
+              </span>
+              {project.period && (
+                <span className="text-zinc-400 text-xs font-medium">{project.period}</span>
+              )}
             </div>
-          )}
-
-          {/* Header with Gradient Line */}
-          <div className="mb-6">
-            <div className="h-1 w-20 bg-gradient-to-r from-purple-500 via-pink-500 to-red-500 rounded-full mb-4"></div>
-            <h2 className="text-3xl md:text-4xl font-bold text-white mb-2">{project.title}</h2>
-            {project.period && (
-              <p className="text-purple-400 text-sm font-medium">{project.period}</p>
-            )}
+            <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
+              {project.title}
+            </h2>
           </div>
 
           {/* Technologies */}
           {project.technologies && project.technologies.length > 0 && (
-            <div className="flex flex-wrap gap-2 mb-6">
+            <div className="flex flex-wrap gap-1.5">
               {project.technologies.map((tech) => (
                 <span
                   key={tech}
-                  className="px-4 py-1.5 text-sm rounded-full bg-purple-500/10 text-purple-300 border border-purple-500/20 hover:border-purple-500/40 transition-colors"
+                  className="px-3 py-1 text-xs font-medium rounded-full bg-white/[0.05] text-zinc-200 border border-white/10"
                 >
                   {tech}
                 </span>
@@ -103,21 +121,25 @@ export default function ProjectModal({ isOpen, onClose, project }: ProjectModalP
           )}
 
           {/* Description */}
-          <div className="mb-8">
-            <h3 className="text-lg font-semibold text-white/90 mb-3">About</h3>
-            <p className="text-gray-400 leading-relaxed">
+          <div>
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-zinc-500 mb-1.5">
+              Overview
+            </h3>
+            <p className="text-zinc-300 text-sm leading-relaxed">
               {project.fullDescription}
             </p>
           </div>
 
           {/* Highlights */}
           {project.highlights && project.highlights.length > 0 && (
-            <div className="mb-8">
-              <h3 className="text-lg font-semibold text-white/90 mb-4">Key Highlights</h3>
-              <ul className="space-y-3">
+            <div>
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-zinc-500 mb-2">
+                Key Highlights
+              </h3>
+              <ul className="space-y-1.5">
                 {project.highlights.map((highlight, index) => (
-                  <li key={index} className="flex items-start gap-3 text-gray-400">
-                    <span className="flex-shrink-0 w-1.5 h-1.5 rounded-full bg-gradient-to-r from-purple-500 to-pink-500 mt-2"></span>
+                  <li key={index} className="flex items-start gap-2.5 text-zinc-300 text-sm">
+                    <span className="flex-shrink-0 w-1.5 h-1.5 rounded-full bg-gradient-to-r from-violet-400 to-fuchsia-400 mt-2" />
                     <span>{highlight}</span>
                   </li>
                 ))}
@@ -126,36 +148,33 @@ export default function ProjectModal({ isOpen, onClose, project }: ProjectModalP
           )}
 
           {/* Action Buttons */}
-          <div className="flex flex-wrap gap-4 pt-4 border-t border-white/10">
-            {project.githubUrl && (
-              <a
-                href={project.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-6 py-3 rounded-full border border-white/20 text-white hover:border-purple-500/50 hover:bg-purple-500/10 transition-all duration-300 flex items-center gap-2"
-              >
-                <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
-                </svg>
-                GitHub
-              </a>
-            )}
-            {project.liveUrl && (
-              <a
-                href={project.liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-6 py-3 rounded-full bg-gradient-to-r from-purple-500 via-pink-500 to-red-500 text-white font-medium hover:shadow-[0_0_30px_rgba(168,85,247,0.6)] transition-all duration-300 flex items-center gap-2"
-              >
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                </svg>
-                Live Demo
-              </a>
-            )}
-          </div>
+          {(project.githubUrl || project.liveUrl) && (
+            <div className="flex flex-wrap gap-3 pt-4 border-t border-white/10">
+              {project.githubUrl && (
+                <a
+                  href={project.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-5 py-2 rounded-full border border-white/15 text-sm font-medium text-white hover:border-violet-400/50 hover:bg-violet-500/10 transition-all"
+                >
+                  GitHub Repository
+                </a>
+              )}
+              {project.liveUrl && (
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-5 py-2 rounded-full bg-gradient-to-r from-violet-600 to-fuchsia-600 text-sm font-medium text-white hover:shadow-[0_0_24px_rgba(168,85,247,0.5)] transition-all"
+                >
+                  Live Demo
+                </a>
+              )}
+            </div>
+          )}
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }
